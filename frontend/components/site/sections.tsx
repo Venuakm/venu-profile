@@ -23,7 +23,7 @@ export function About({ about }: { about: SiteContent["about"] }) {
                 animate={{ rotate: [0, 1.5, 0, -1.5, 0] }}
                 transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
               />
-              <div className="relative aspect-square overflow-hidden rounded-2xl glass">
+              <div className="relative aspect-square overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg)]">
                 <Image
                   src={about.portrait || "/placeholders/about.svg"}
                   alt="Portrait"
@@ -208,7 +208,7 @@ export function Skills({ skills }: { skills: SiteContent["skills"] }) {
           {skills.groups?.map((group, groupIndex) => (
             <Reveal key={group.title} delay={groupIndex * 0.08}>
               <TiltCard className="group h-full" max={5}>
-                <div className="h-full rounded-2xl border border-white/[0.08] bg-white/[0.022] p-6 backdrop-blur-sm transition-colors duration-300 hover:border-white/[0.16] sm:p-7">
+                <div className="h-full rounded-2xl border border-white/[0.08] bg-white/[0.022] p-6 transition-colors duration-300 hover:border-white/[0.16] sm:p-7">
                   <div className="flex items-center gap-3">
                     <Sparkles className="h-4 w-4 text-[var(--accent)]" />
                     <h3 className="font-mono text-xs uppercase tracking-[0.24em] text-white/80">{group.title}</h3>

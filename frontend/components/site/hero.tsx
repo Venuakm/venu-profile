@@ -188,12 +188,10 @@ export function Hero({ hero, marquee }: { hero: SiteContent["hero"]; marquee: st
             </Magnetic>
             {hero.resumeUrl ? (
               <a
-                href={hero.resumeUrl}
-                target="_blank"
-                rel="noreferrer"
+                href="#resume"
                 className="text-sm text-mute underline-offset-4 transition-colors hover:text-white hover:underline"
               >
-                Download resume
+                View resume
               </a>
             ) : null}
           </motion.div>
@@ -209,7 +207,7 @@ export function Hero({ hero, marquee }: { hero: SiteContent["hero"]; marquee: st
           >
             <div className="absolute inset-0 -rotate-3 rounded-[28px] border border-[var(--accent)]/30" />
             <div className="absolute inset-0 rotate-2 rounded-[28px] border border-white/10" />
-            <div className="relative h-full w-full overflow-hidden rounded-[24px] glass">
+            <div className="relative h-full w-full overflow-hidden rounded-[24px] border border-[var(--glass-border)] bg-[var(--glass-bg)]">
               <Image
                 src={hero.portrait || "/placeholders/portrait.svg"}
                 alt={`${hero.firstName} ${hero.lastName}`}
@@ -223,7 +221,7 @@ export function Hero({ hero, marquee }: { hero: SiteContent["hero"]; marquee: st
             </div>
 
             <motion.div
-              className="absolute -right-5 -top-5 grid h-20 w-20 place-items-center rounded-full border border-white/12 glass"
+              className="absolute -right-5 -top-5 grid h-20 w-20 place-items-center rounded-full border border-white/12 bg-ink-soft/90"
               animate={{ rotate: 360 }}
               transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
             >
@@ -243,7 +241,7 @@ export function Hero({ hero, marquee }: { hero: SiteContent["hero"]; marquee: st
         >
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.05] sm:grid-cols-3 lg:grid-cols-5">
             {hero.stats.map((stat) => (
-              <div key={stat.label} className="group bg-ink-soft/80 p-5 backdrop-blur-xl transition-colors duration-300 hover:bg-[var(--accent)]/[0.07] sm:p-6">
+              <div key={stat.label} className="group bg-ink-soft/90 p-5 transition-colors duration-300 hover:bg-[var(--accent)]/[0.07] sm:p-6">
                 <div className="font-display text-3xl text-white sm:text-4xl">
                   <Counter value={stat.value} />
                   <span className="text-[var(--accent)]">{stat.suffix}</span>

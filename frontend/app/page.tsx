@@ -8,6 +8,7 @@ import { Nav } from "@/components/site/nav";
 import { Hero } from "@/components/site/hero";
 import { About, Education, Experience, Skills } from "@/components/site/sections";
 import { Work } from "@/components/site/work";
+import { Resume } from "@/components/site/resume";
 import { Contact, Footer } from "@/components/site/contact";
 import { JsonLd } from "@/components/site/json-ld";
 import { AmbientBackground, CursorGlow, Preloader, ScrollProgress, SmoothScroll } from "@/components/site/chrome";
@@ -89,6 +90,13 @@ export default async function HomePage() {
       <Work work={content.work} projects={projects} />
       <Skills skills={content.skills} />
       <Education education={content.education} />
+      <Resume
+        hero={content.hero}
+        experience={content.experience}
+        education={content.education}
+        skills={content.skills}
+        contact={content.contact}
+      />
       <Contact contact={content.contact} socials={content.socials} />
       <Footer
         footer={content.footer}

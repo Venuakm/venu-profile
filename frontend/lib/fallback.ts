@@ -30,6 +30,7 @@ export const fallbackContent: SiteContent = {
       { label: "Experience", href: "#experience" },
       { label: "Work", href: "#work" },
       { label: "Skills", href: "#skills" },
+      { label: "Resume", href: "#resume" },
       { label: "Contact", href: "#contact" },
     ],
     adminLabel: "I'MU",

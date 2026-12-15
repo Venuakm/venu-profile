@@ -55,9 +55,8 @@ export function SmoothScroll({ headerOffset = 90 }: { headerOffset?: number }) {
 
       root.style.scrollBehavior = "auto";
       lenis = new Lenis({
-        duration: 1.1,
-        // Gentle exponential ease-out: quick response, soft landing.
-        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        // lerp (not duration) keeps chained wheel ticks continuous instead of restarting an ease each tick.
+        lerp: 0.09,
         smoothWheel: true,
         wheelMultiplier: 1,
         touchMultiplier: 1.8,
@@ -131,18 +130,24 @@ export function CursorGlow() {
     };
 
     const loop = () => {
-      ringX += (mouseX - ringX) * 0.12;
-      ringY += (mouseY - ringY) * 0.12;
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
       }
-      frame = requestAnimationFrame(loop);
+      // Sleep once the ring has caught up; the next mousemove wakes it.
+      frame = Math.abs(mouseX - ringX) + Math.abs(mouseY - ringY) > 0.2 ? requestAnimationFrame(loop) : 0;
     };
 
-    window.addEventListener("mousemove", onMove, { passive: true });
+    const onMoveAndWake = (event: MouseEvent) => {
+      onMove(event);
+      if (!frame) frame = requestAnimationFrame(loop);
+    };
+
+    window.addEventListener("mousemove", onMoveAndWake, { passive: true });
     frame = requestAnimationFrame(loop);
     return () => {
-      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mousemove", onMoveAndWake);
       cancelAnimationFrame(frame);
     };
   }, []);
@@ -159,7 +164,7 @@ export function CursorGlow() {
       <div
         ref={ringRef}
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[79] -ml-5 -mt-5 h-10 w-10 rounded-full border border-white/25 opacity-50 transition-[transform,opacity] duration-300 ease-out"
+        className="pointer-events-none fixed left-0 top-0 z-[79] -ml-5 -mt-5 h-10 w-10 rounded-full border border-white/25 opacity-50 transition-[scale,opacity] duration-300 ease-out"
       />
     </>
   );
@@ -174,13 +179,13 @@ export function AmbientBackground() {
       <Scene3D />
 
       <motion.div
-        className="absolute -left-40 top-[-10%] h-[38rem] w-[38rem] rounded-full blur-[130px]"
+        className="absolute -left-40 top-[-10%] h-[38rem] w-[38rem] rounded-full will-change-transform"
         style={{ background: "var(--orb-accent)" }}
         animate={{ x: [0, 90, -40, 0], y: [0, 60, 120, 0], scale: [1, 1.12, 0.95, 1] }}
         transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
-        className="absolute right-[-12%] top-[35%] h-[32rem] w-[32rem] rounded-full blur-[140px]"
+        className="absolute right-[-12%] top-[35%] h-[32rem] w-[32rem] rounded-full will-change-transform"
         style={{ background: "var(--orb-cool)" }}
         animate={{ x: [0, -70, 30, 0], y: [0, -80, 40, 0], scale: [1, 0.9, 1.15, 1] }}
         transition={{ duration: 32, repeat: Infinity, ease: "easeInOut" }}

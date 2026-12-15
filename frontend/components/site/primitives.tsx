@@ -55,15 +55,19 @@ export function RevealText({
   once?: boolean;
 }) {
   const words = text.split(" ");
+  // Observe the visible line, not each word: a word starts fully clipped by its mask, so it never "enters view".
   return (
-    <span className={cn("inline-flex flex-wrap", className)}>
+    <motion.span
+      className={cn("inline-flex flex-wrap", className)}
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once, margin: "-60px" }}
+    >
       {words.map((word, index) => (
         <span key={`${word}-${index}`} className="overflow-hidden inline-flex">
           <motion.span
             className={cn("inline-block will-change-transform", wordClassName)}
-            initial={{ y: "110%", opacity: 0 }}
-            whileInView={{ y: "0%", opacity: 1 }}
-            viewport={{ once, margin: "-60px" }}
+            variants={{ hidden: { y: "110%", opacity: 0 }, shown: { y: "0%", opacity: 1 } }}
             transition={{ duration: 0.8, delay: delay + index * 0.045, ease: EASE }}
           >
             {word}
@@ -71,7 +75,7 @@ export function RevealText({
           </motion.span>
         </span>
       ))}
-    </span>
+    </motion.span>
   );
 }
 
@@ -239,7 +243,6 @@ export function Marquee({
   reverse?: boolean;
   speed?: number;
 }) {
-  const [paused, setPaused] = useState(false);
   const doubled = [...items, ...items];
 
   return (
@@ -249,20 +252,17 @@ export function Marquee({
         maskImage: "linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)",
         WebkitMaskImage: "linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)",
       }}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
     >
       <div
-        className="flex shrink-0 items-center gap-4 whitespace-nowrap will-change-transform"
+        className="flex shrink-0 items-center gap-4 whitespace-nowrap will-change-transform group-hover:[animation-play-state:paused]"
         style={{
           animation: `marquee ${items.length * speed}s linear infinite`,
           animationDirection: reverse ? "reverse" : "normal",
-          animationPlayState: paused ? "paused" : "running",
         }}
       >
         {doubled.map((item, index) => (
           <span key={`${item}-${index}`} className="flex items-center gap-4">
-            <span className="rounded-full border border-line-strong bg-surface-2/60 px-5 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-chalk/80 backdrop-blur-sm transition-colors duration-300 hover:border-[var(--accent)]/60 hover:text-chalk sm:text-xs">
+            <span className="rounded-full border border-line-strong bg-surface-2/85 px-5 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-chalk/80 transition-colors duration-300 hover:border-[var(--accent)]/60 hover:text-chalk sm:text-xs">
               {item}
             </span>
             <span className="h-1 w-1 rotate-45 bg-[var(--accent)]" />
